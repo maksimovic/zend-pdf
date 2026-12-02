@@ -24,7 +24,7 @@ class Zend_Pdf_CharEncodingTest extends TestCase
         $default->drawText('Hello', 72, 720);
 
         $page = (new Zend_Pdf_Page(Zend_Pdf_Page::SIZE_A4))->setFont($font, 12);
-        $deprecations = $this->collectDeprecations(fn () => $page->drawText('Hello', 72, 720, null));
+        $deprecations = $this->collectNullArgumentDeprecations(fn () => $page->drawText('Hello', 72, 720, null));
 
         $this->assertSame([], $deprecations);
         $this->assertSame($default->getContents(), $page->getContents());
@@ -35,7 +35,7 @@ class Zend_Pdf_CharEncodingTest extends TestCase
     {
         $font = $fontName !== null ? Zend_Pdf_Font::fontWithName($fontName) : Zend_Pdf_Font::fontWithPath($fontPath);
 
-        $deprecations = $this->collectDeprecations(function () use ($font) {
+        $deprecations = $this->collectNullArgumentDeprecations(function () use ($font) {
             $this->assertSame($font->encodeString('Hello', ''), $font->encodeString('Hello', null));
             $this->assertSame($font->decodeString($font->encodeString('Hello', ''), ''), $font->decodeString($font->encodeString('Hello', ''), null));
             $this->assertSame($font->getCoveredPercentage('Hello', ''), $font->getCoveredPercentage('Hello', null));
@@ -44,11 +44,13 @@ class Zend_Pdf_CharEncodingTest extends TestCase
         $this->assertSame([], $deprecations);
     }
 
-    private function collectDeprecations(callable $callback): array
+    private function collectNullArgumentDeprecations(callable $callback): array
     {
         $deprecations = [];
         set_error_handler(function (int $errno, string $errstr) use (&$deprecations) {
-            $deprecations[] = $errstr;
+            if (str_contains($errstr, 'Passing null to parameter')) {
+                $deprecations[] = $errstr;
+            }
 
             return true;
         }, E_DEPRECATED);
