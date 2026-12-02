@@ -178,7 +178,7 @@ abstract class Zend_Pdf_Resource_Font_Simple extends Zend_Pdf_Resource_Font
          */
         if ($charEncoding != 'UTF-16BE') {
             if (PHP_OS != 'AIX') { // AIX doesnt know what UTF-16BE is
-                $string = iconv($charEncoding, 'UTF-16BE', $string);
+                $string = iconv((string) $charEncoding, 'UTF-16BE', $string);
             }
         }
 
@@ -264,7 +264,7 @@ abstract class Zend_Pdf_Resource_Font_Simple extends Zend_Pdf_Resource_Font
             return $string; // returning here b/c AIX doesnt know what CP1252 is
         }
 
-        return iconv($charEncoding, 'CP1252//IGNORE', $string);
+        return iconv((string) $charEncoding, 'CP1252//IGNORE', $string);
     }
 
     /**
@@ -278,6 +278,6 @@ abstract class Zend_Pdf_Resource_Font_Simple extends Zend_Pdf_Resource_Font
      */
     public function decodeString($string, $charEncoding)
     {
-        return iconv('CP1252', $charEncoding, $string);
+        return iconv('CP1252', (string) $charEncoding, $string);
     }
 }
