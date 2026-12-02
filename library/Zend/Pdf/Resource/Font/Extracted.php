@@ -238,11 +238,11 @@ class Zend_Pdf_Resource_Font_Extracted extends Zend_Pdf_Resource_Font
     public function encodeString($string, $charEncoding)
     {
         if ($this->_encoding == 'Identity-H') {
-            return iconv($charEncoding, 'UTF-16BE', $string);
+            return iconv((string) $charEncoding, 'UTF-16BE', $string);
         }
 
         if ($this->_encoding == 'WinAnsiEncoding') {
-            return iconv($charEncoding, 'CP1252//IGNORE', $string);
+            return iconv((string) $charEncoding, 'CP1252//IGNORE', $string);
         }
 
         // require_once 'Zend/Pdf/Exception.php';
@@ -261,11 +261,11 @@ class Zend_Pdf_Resource_Font_Extracted extends Zend_Pdf_Resource_Font
     public function decodeString($string, $charEncoding)
     {
         if ($this->_encoding == 'Identity-H') {
-            return iconv('UTF-16BE', $charEncoding, $string);
+            return iconv('UTF-16BE', (string) $charEncoding, $string);
         }
 
         if ($this->_encoding == 'WinAnsiEncoding') {
-            return iconv('CP1252', $charEncoding, $string);
+            return iconv('CP1252', (string) $charEncoding, $string);
         }
 
         // require_once 'Zend/Pdf/Exception.php';

@@ -347,7 +347,7 @@ abstract class Zend_Pdf_Resource_Font_CidFont extends Zend_Pdf_Resource_Font
          * character codes to those found in the cmap.
          */
         if ($charEncoding != 'UTF-16BE') {
-            $string = iconv($charEncoding, 'UTF-16BE', $string);
+            $string = iconv((string) $charEncoding, 'UTF-16BE', $string);
         }
 
         $charCount = iconv_strlen($string, 'UTF-16BE');

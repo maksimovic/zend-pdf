@@ -415,7 +415,7 @@ class Zend_Pdf_Resource_Font_Simple_Standard_ZapfDingbats extends Zend_Pdf_Resou
          * and the $charEncoding parameter, will go away soon...
          */
         if ($charEncoding != 'UTF-16BE') {
-            $string = iconv($charEncoding, 'UTF-16BE', $string);
+            $string = iconv((string) $charEncoding, 'UTF-16BE', $string);
         }
         /**
          * @todo Properly handle characters encoded as surrogate pairs.
@@ -461,7 +461,7 @@ class Zend_Pdf_Resource_Font_Simple_Standard_ZapfDingbats extends Zend_Pdf_Resou
             }
         }
         if ($charEncoding != 'UTF-16BE') {
-            $decodedString = iconv('UTF-16BE', $charEncoding, $decodedString);
+            $decodedString = iconv('UTF-16BE', (string) $charEncoding, $decodedString);
         }
         return $decodedString;
     }
@@ -489,7 +489,7 @@ class Zend_Pdf_Resource_Font_Simple_Standard_ZapfDingbats extends Zend_Pdf_Resou
          * internal encoding is ISO-8859-1.
          */
         if ($charEncoding != 'ISO-8859-1') {
-            $string = iconv($charEncoding, 'ISO-8859-1', $string);
+            $string = iconv((string) $charEncoding, 'ISO-8859-1', $string);
         }
         return $this->decodeString($string, 'UTF-16BE');
     }
